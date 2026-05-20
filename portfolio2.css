@@ -1,0 +1,1107 @@
+/* ─────────────────────────────────────────────────────────────────
+   PORTFOLIO2.CSS  — joshua siegl / sgl studio
+   ─────────────────────────────────────────────────────────────────
+   Sections:
+     1.  Reset
+     2.  Design-Variablen  ← HIER Farben & Fonts ändern
+     3.  Basis / Grain
+     4.  Animationen  (rainbow, float, …)
+     5.  Menüleiste
+     6.  Desktop
+     7.  Fenster — allgemein
+     8.  Work — Projektliste
+     9.  Work — Projektseite + Infoleiste
+     10. Blog
+     11. About
+     12. Kontakt
+     13. Showreel
+     14. Responsive
+   ───────────────────────────────────────────────────────────────── */
+
+
+/* ─── 0. LOCAL FONTS ────────────────────────────────────────────── */
+@font-face {
+  font-family: 'DIN 2036';
+  src: url('fonts/DIN2036v3-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── 1. RESET ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+/* ─── 2. DESIGN-VARIABLEN ───────────────────────────────────────── */
+/* → Hier globale Farben, Abstände und Fonts anpassen              */
+:root {
+  /* Farben – Light Mode */
+  --bg:   #E2E2E2;
+  --win:  #EBEBEB;
+  --tb:   #D8D8D8;
+  --sb:   #DEDEDE;
+  --bd:   #464A40;
+  --text: #1a1a1a;
+  --mut:  #666;
+
+  /* Abstände */
+  --mh:  36px;       /* Höhe der Menüleiste                        */
+  --dsk-top: var(--mh);
+  --tbh: 36px;       /* Höhe der Fenstertitelleiste                */
+  --r:   10px;       /* Fenster-Abrundungsradius                   */
+
+  /* Fonts */
+  --mono: 'Input Mono', 'IBM Plex Mono', monospace; /* → immer Input Mono */
+  --sans: 'Inter', sans-serif;          /* → Serifenlose Schrift   */
+  --sans-adj: 0px;                      /* → Größenanpassung pro Font */
+
+  --shadow: 0 20px 56px rgba(0,0,0,.22), 0 0 0 1px var(--bd);
+}
+
+html { background: var(--bg); }
+
+/* Dark Mode */
+.dark {
+  --bg:   #252525;
+  --win:  #2e2e2e;
+  --tb:   #222222;
+  --sb:   #282828;
+  --bd:   #909090;
+  --text: #e0e0e0;
+  --mut:  #888;
+  --shadow: 0 20px 56px rgba(0,0,0,.7), 0 0 0 1px var(--bd);
+}
+
+
+/* ─── FARB-TINTS — Desktop + Fensterinhalt eingefärbt */
+.tint-pink   { --bg:#fce8f2; --win:#fef0f8; --sb:#fae0ee; --bd:#c05080; --mut:#a03868; --text:#3a0018; }
+.tint-green  { --bg:#d8f5e4; --win:#e4f9ec; --sb:#d0f0dc; --bd:#208050; --mut:#1a6840; --text:#001a08; }
+.tint-yellow { --bg:#fdf8c0; --win:#fffbd0; --sb:#fdf6b0; --bd:#908000; --mut:#706000; --text:#1a1400; }
+.tint-blue   { --bg:#d4e8f8; --win:#e0f0fc; --sb:#cce2f6; --bd:#1060b0; --mut:#0e50a0; --text:#000a20; }
+.tint-red    { --bg:#fde4e4; --win:#fef0f0; --sb:#fcd8d8; --bd:#b02020; --mut:#902020; --text:#2a0000; }
+
+/* Dark Mode — gedeckte Varianten inkl. Fensterinhalt + Text */
+.dark.tint-pink   { --bg:#2e1020; --win:#200c18; --sb:#1c0a14; --tb:#180810; --bd:#6a2848; --text:#f0c0d4; --mut:#9a5878; }
+.dark.tint-green  { --bg:#0c2016; --win:#081a0e; --sb:#06180c; --tb:#061408; --bd:#1a4a28; --text:#b8e8c8; --mut:#4a8058; }
+.dark.tint-yellow { --bg:#1e1800; --win:#181200; --sb:#141000; --tb:#100e00; --bd:#4a3c00; --text:#f0e090; --mut:#9a8820; }
+.dark.tint-blue   { --bg:#0a1428; --win:#080e20; --sb:#060c1a; --tb:#060a16; --bd:#143060; --text:#b0cce8; --mut:#486898; }
+.dark.tint-red    { --bg:#220808; --win:#1a0606; --sb:#160404; --tb:#120404; --bd:#601010; --text:#f0b0b0; --mut:#985050; }
+
+/* ─── 3. BASIS / GRAIN ──────────────────────────────────────────── */
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: var(--mono);
+  color: var(--text);
+  user-select: none;
+  cursor: default;
+  transition: background .3s, color .3s;
+}
+
+/* Filmkorn-Textur — opacity: 0 zum Ausschalten */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: .022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+
+/* ─── 4. ANIMATIONEN ────────────────────────────────────────────── */
+
+/* Regenbogen — Text-Farbe (Badge, Studio-Blank, Scroll-Hint)      */
+@keyframes rnb-text {
+  0%  { color: #ff4444 } 14% { color: #ff8800 } 28% { color: #cccc00 }
+  42% { color: #33bb44 } 57% { color: #3388ff } 71% { color: #9933ff }
+  85% { color: #ff33bb } 100%{ color: #ff4444 }
+}
+
+/* Regenbogen — Hintergrund + Rahmen (Badge-Hintergrund)           */
+@keyframes rnb-bg {
+  0%  { background: #ff4444; border-color: #ff4444 }
+  14% { background: #ff8800; border-color: #ff8800 }
+  28% { background: #cccc00; border-color: #cccc00 }
+  42% { background: #33bb44; border-color: #33bb44 }
+  57% { background: #3388ff; border-color: #3388ff }
+  71% { background: #9933ff; border-color: #9933ff }
+  85% { background: #ff33bb; border-color: #ff33bb }
+  100%{ background: #ff4444; border-color: #ff4444 }
+}
+
+/* Regenbogen — Farbe + Rahmen (Blog-Tags, Ampel-Hover)            */
+@keyframes rnb-tag {
+  0%  { color: #ff4444; border-color: #ff4444 }
+  14% { color: #ff8800; border-color: #ff8800 }
+  28% { color: #cccc00; border-color: #cccc00 }
+  42% { color: #33bb44; border-color: #33bb44 }
+  57% { color: #3388ff; border-color: #3388ff }
+  71% { color: #9933ff; border-color: #9933ff }
+  85% { color: #ff33bb; border-color: #ff33bb }
+  100%{ color: #ff4444; border-color: #ff4444 }
+}
+
+/* Schwebendes Auf-und-Ab (Scroll-Pfeil)                           */
+@keyframes float {
+  0%, 100% { transform: translateY(0) }
+  50%       { transform: translateY(5px) }
+}
+
+
+/* ─── 5. MENÜLEISTE ─────────────────────────────────────────────── */
+#menubar {
+  position: fixed; top: 0; left: 0; right: 0;
+  border-radius: 0;
+  height: var(--mh);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 110%, #fff 20%) 0%, color-mix(in srgb, var(--bg) 85%, #000 10%) 100%);
+  backdrop-filter: blur(14px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px;
+  z-index: 9000;
+}
+.dark #menubar { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 140%, #00ff15 8%) 0%, var(--bg) 100%); }
+
+.mb-left  { display: flex; align-items: center; }
+.mb-right {
+  position: absolute; right: 14px; top: 0; bottom: 0;
+  display: flex; align-items: center; gap: 10px;
+}
+
+/* Logo-Badge */
+.menu-badge {
+  font-family: var(--sans); font-weight: 800;
+  font-size: calc(20px + var(--sans-adj, 0px)); color: var(--text);
+  display: flex; align-items: center; justify-content: flex-start;
+  width: 80px; flex-shrink: 0; padding-left: 14px;
+  cursor: pointer; letter-spacing: -.02em;
+}
+.menu-badge span { font-size: inherit; }
+.menu-badge:hover { opacity: .5; }
+.menu-badge.animating               { animation: rnb-bg 3s linear infinite; }
+.menu-badge.animating span          { color: #000; }
+
+/* Navigationslinks */
+.menu-nav { display: flex; align-items: center; }
+.menu-nav a {
+  font-family: var(--sans); font-weight: 800; font-size: calc(20px + var(--sans-adj, 0px));
+  color: var(--text); text-decoration: none; cursor: pointer;
+  width: 120px; flex-shrink: 0; height: var(--mh);
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: .01em; transition: opacity .1s;
+  overflow: hidden;
+}
+.menu-nav a:hover { opacity: .5; }
+.menu-nav a.flash { opacity: .2; transition: opacity .04s; }
+.menu-nav a.active { opacity: 1; }
+
+/* Icons + Uhrzeit */
+.mb-icons { display: flex; align-items: center; gap: 14px; }
+.mbi {
+  width: 18px; height: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 1;
+  border-radius: 6px;
+  transition: background .12s, opacity .15s;
+}
+.mbi:hover   { background: rgba(0,0,0,.07); }
+.mbi.active  { background: rgba(0,0,0,.09); opacity: 1; }
+.dark .mbi:hover  { background: rgba(255,255,255,.08); }
+.dark .mbi.active { background: rgba(255,255,255,.10); }
+.mbi svg { width: 16px; height: 16px; fill: currentColor; color: var(--text); }
+#clock { font-size: 11px; font-weight: 400; letter-spacing: .04em; white-space: nowrap; font-family: var(--mono); min-width: 120px; text-align: center; }
+
+#font-btn {
+  font-family: var(--sans); font-size: calc(20px + var(--sans-adj, 0px)); font-weight: 800;
+  color: var(--text);
+  cursor: pointer; white-space: nowrap;
+  padding: 2px 6px; border-radius: 6px;
+  transition: background .12s, color .15s;
+}
+#font-btn:hover  { background: rgba(0,0,0,.07); }
+#font-btn.active { background: rgba(0,0,0,.09); }
+.dark #font-btn:hover  { background: rgba(255,255,255,.08); }
+.dark #font-btn.active { background: rgba(255,255,255,.10); }
+
+@keyframes folder-pop {
+  0%   { transform: scale(1)    rotate(0deg);  }
+  35%  { transform: scale(1.25) rotate(-8deg); }
+  65%  { transform: scale(.92)  rotate(3deg);  }
+  100% { transform: scale(1)    rotate(0deg);  }
+}
+#sticker-folder {
+  position: absolute; bottom: 290px; right: 32px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  cursor: pointer; z-index: 50;
+}
+#sticker-folder:hover .mac-icon { filter: drop-shadow(0 4px 8px rgba(0,0,0,.28)) brightness(1.12); }
+#sticker-folder.pop { animation: folder-pop .32s ease; }
+
+
+/* ─── 6. DESKTOP ────────────────────────────────────────────────── */
+#desktop {
+  position: fixed;
+  top: var(--dsk-top); left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  border: none;
+}
+/* Trennlinie zwischen Leiste und Desktop */
+#menubar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 10px; right: 10px;
+  height: 1px;
+  background: var(--bd);
+}
+
+/* Paint Canvas */
+#paint-canvas {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9990;
+}
+body.paint-mode #paint-canvas { cursor: crosshair; }
+
+/* Desktop icons — rechts übereinander auf gleicher x-Linie */
+#desktop-folder {
+  position: absolute; bottom: 170px; right: 32px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  cursor: pointer; z-index: 50;
+}
+.mac-icon {
+  width: 54px; height: auto; display: block;
+  transition: filter .15s;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.28));
+  color: var(--text); /* currentColor für SVG-Stroke */
+}
+#desktop-folder:hover .mac-icon { filter: drop-shadow(0 4px 8px rgba(0,0,0,.28)) brightness(1.12); }
+#desktop-trash:hover  .mac-icon { filter: drop-shadow(0 4px 8px rgba(0,0,0,.28)) brightness(1.1); }
+
+/* Ordner & Papierkorb: Hintergrundfarbe mit dunkler Kontur */
+#desktop-folder .mac-icon path,
+#sticker-folder .mac-icon path,
+#desktop-trash  .mac-icon path {
+  fill: var(--bg); stroke: var(--bd);
+  stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round;
+  paint-order: stroke fill;
+}
+
+.folder-label {
+  font-size: 9px; text-align: center;
+  line-height: 1.2; letter-spacing: .02em;
+  font-family: var(--mono); font-weight: 400;
+  color: var(--text); opacity: .7;
+  white-space: nowrap; margin-top: 4px;
+}
+
+/* Studio-Text unten links */
+#studio-txt {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; color: var(--text); opacity: .45;
+  z-index: 100; letter-spacing: .01em; pointer-events: none;
+  white-space: nowrap;
+}
+#studio-blank {
+  pointer-events: all; cursor: default;
+  display: inline-block; min-width: 2em;
+  font-family: 'Inter', sans-serif; font-weight: 400; font-style: italic;
+  transition: opacity .22s ease;
+}
+#studio-blank.word-active {
+  font-family: var(--sans); font-weight: 800;
+  font-size: 11px; letter-spacing: .01em;
+  animation: rnb-text 2s linear infinite;
+}
+
+/* Papierkorb — gleiche Optik wie der Showreel-Ordner */
+#desktop-trash {
+  position: fixed; bottom: 32px; right: 32px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  cursor: default; z-index: 50;
+  opacity: .7; transition: opacity .2s, transform .2s;
+}
+#desktop-trash { gap: 8px; }
+#desktop-trash.hover         { opacity: 1; transform: scale(1.08); }
+
+/* GIF-Sticker */
+.desktop-sticker {
+  position: absolute;
+  max-width: 300px; max-height: 300px;
+  width: auto; height: auto;
+  border-radius: 4px;
+  pointer-events: all; cursor: grab; z-index: 3;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  display: block;
+}
+
+
+/* ─── 7. FENSTER — ALLGEMEIN ────────────────────────────────────── */
+#wlayer {
+  position: fixed;
+  top: var(--dsk-top); left: 0; right: 0; bottom: 0;
+  pointer-events: none; z-index: 500;
+}
+
+.window {
+  position: absolute;
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+  pointer-events: all; background: var(--win);
+  min-width: 280px; min-height: 100px;
+  overflow: hidden; transition: background .3s;
+}
+
+/* Titelleiste — folgt --bg damit Tints greifen */
+.tb {
+  height: var(--tbh);
+  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 85%, black) 100%);
+  border-bottom: 1px solid var(--bd);
+  display: flex; align-items: center; padding: 0 14px; gap: 7px;
+  flex-shrink: 0; cursor: grab; position: relative;
+}
+.tb:active { cursor: grabbing; }
+
+/* Ampel-Punkte */
+.tls {
+  display: flex; gap: 8px; flex-shrink: 0;
+  margin-left: 6px;
+}
+.tl  {
+  width: 12px; height: 12px; border-radius: 50%;
+  cursor: pointer; flex-shrink: 0; border: 1px solid var(--bd);
+}
+.tl-r { background: var(--bd); }
+.tl-y { background: var(--bd); }
+.tl-g { background: var(--mut); }
+.tl-r:hover { animation: rnb-bg 1.4s linear infinite; }
+
+/* Seitenleisten-Toggle */
+.tb-sbtog {
+  width: 22px; height: 22px; border-radius: 3px;
+  border: 1px solid var(--bd); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .1s;
+}
+.tb-sbtog:hover { background: rgba(128,128,128,.18); }
+.tb-sbtog svg { width: 13px; height: 13px; fill: none; stroke: var(--mut); stroke-width: 1.4; }
+
+/* Pfeil-Buttons (Projekt vor/zurück) */
+.tb-arrows { display: flex; gap: 4px; flex-shrink: 0; }
+.tb-arr {
+  width: 20px; height: 20px; border-radius: 3px;
+  border: 1px solid var(--bd); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .1s;
+}
+.tb-arr:hover { background: rgba(128,128,128,.18); }
+.tb-arr svg   { width: 9px; height: 9px; fill: none; stroke: var(--mut); stroke-width: 2; }
+.tb-arr.dim   { opacity: .28; pointer-events: none; }
+
+/* Titel zentriert */
+.tb-title {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  font-family: var(--sans); font-size: calc(20px + var(--sans-adj, 0px)); font-weight: 800;
+  color: var(--text); pointer-events: none; white-space: nowrap;
+}
+
+/* Fenster-Körper */
+.win-body { display: flex; flex: 1; overflow: hidden; }
+
+/* Seitenleiste */
+.wsb {
+  width: 160px; flex-shrink: 0;
+  background: var(--sb); border-right: 1px solid var(--bd);
+  overflow-y: auto; overflow-x: hidden; padding: 14px 0;
+  transition: width .22s, opacity .22s, padding .22s, background .3s;
+  scrollbar-width: none;
+}
+.wsb::-webkit-scrollbar { display: none; }
+.wsb.hide { width: 0; opacity: 0; padding: 0; overflow: hidden; }
+
+/* Einträge in der Seitenleiste */
+.si {
+  font-size: 11px; padding: 5px 14px;
+  cursor: pointer; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  transition: background .1s; line-height: 1.6; color: var(--text);
+}
+.si:hover  { background: rgba(128,128,128,.12); }
+.si.active { background: rgba(128,128,128,.18); }
+.si.sub    { padding-left: 22px; color: var(--mut); }
+.si.sub::before { content: '> '; }
+.si.sub.active  { color: var(--text); background: rgba(128,128,128,.15); }
+
+/* Inhaltsbereich */
+.wc {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  position: relative;
+  background: var(--win); /* nötig für mix-blend-mode:difference */
+  transition: filter .22s, background .3s;
+  scroll-behavior: smooth;
+}
+.wc.blurred { filter: blur(5px); pointer-events: none; }
+.wc::-webkit-scrollbar { width: 3px; }
+.wc::-webkit-scrollbar-thumb { background: rgba(70,74,69,.3); border-radius: 2px; }
+.wc.proj-mode { isolation: isolate; }
+
+
+/* ─── 8. WORK — PROJEKTLISTE ────────────────────────────────────── */
+/*
+  Blend-Mode-Trick:
+  Text ist #fff + mix-blend-mode:difference.
+  Auf hellem Hintergrund (#DEDEDE): |255-222| = 33 → fast schwarz.
+  Auf dunklem Hintergrund (#242424): |255-36|  = 219 → hellgrau.
+  → Lesbar in Light und Dark Mode ohne JS.
+  Wichtig: .plist-wrap braucht background:var(--win) damit der Blend
+  gegen die richtige Farbe rechnet (nicht gegen transparent/schwarz).
+*/
+.plist-wrap {
+  position: relative; height: 100%; overflow: hidden;
+  background: var(--win);
+  isolation: isolate;
+}
+
+/* Vorschaubild folgt der Maus */
+.plist-bg {
+  position: absolute; top: 0; left: 0;
+  width: auto; height: auto;
+  z-index: 0; pointer-events: none; opacity: 0;
+  transition: opacity .3s; border-radius: 3px; overflow: hidden;
+  will-change: transform, left, top;
+}
+.plist-bg img {
+  display: block;
+  max-width: 150px; max-height: 150px;
+  width: auto; height: auto;
+  object-fit: contain;
+}
+
+/* Liste */
+.plist {
+  position: relative;
+  height: 100%; overflow-y: auto;
+  padding: 28px 14px 16px;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+.dark .plist,
+body:is(.tint-pink,.tint-green,.tint-yellow,.tint-blue,.tint-red) .plist {
+  mix-blend-mode: normal;
+  color: var(--text);
+}
+.plist::-webkit-scrollbar { width: 3px; }
+.plist::-webkit-scrollbar-thumb { background: rgba(70,74,64,.3); }
+
+/* ──── Spalten: name | type | [spacer] | credits | year */
+.plist-head,
+.plist-row {
+  display: grid;
+  grid-template-columns: 280px 100px 1fr 160px 68px;
+  align-items: start;
+  padding: 0;
+  color: #fff;
+}
+
+.plist-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.5);
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: .05em; text-transform: lowercase; color: rgba(255,255,255,.5);
+}
+.plist-head + .plist-row { border-top: none; }
+
+.plist-row {
+  padding-top: 8px; padding-bottom: 16px;
+  min-height: 112px;
+  border-top: 1px solid rgba(255,255,255,.2);
+  cursor: pointer;
+  transition: padding-left .12s;
+}
+.dark .plist-row,
+body:is(.tint-pink,.tint-green,.tint-yellow,.tint-blue,.tint-red) .plist-row {
+  border-top-color: rgba(70,74,64,.18);
+}
+.plist-row:hover { padding-left: 10px; }
+
+.plist-nr { display: none; }
+.plist-name {
+  font-family: var(--sans); font-size: calc(30px + var(--sans-adj, 0px)); font-weight: 800;
+  letter-spacing: -.03em; line-height: var(--sans-lh, 1.1); color: inherit;
+  transform: translateY(var(--sans-nudge, 0));
+}
+.plist-tag {
+  font-family: var(--mono); font-size: 10px; color: inherit;
+  padding-top: 8px;
+}
+.plist-credits {
+  font-family: var(--mono); font-size: 10px; color: inherit;
+  line-height: 1.4; padding-top: 8px; text-transform: lowercase;
+}
+.plist-date {
+  font-family: var(--mono); font-size: 10px; color: inherit;
+  text-align: right; padding-right: 10px; padding-top: 8px;
+}
+
+
+/* ─── 9. WORK — PROJEKTSEITE & INFOLEISTE ───────────────────────── */
+
+/* Titelbild */
+.proj-hero-wrap { position: relative; margin: 14px 14px 0; flex-shrink: 0; }
+.proj-hero-img  { border-radius: 6px; border: 1px solid var(--bd); overflow: hidden; position: relative; }
+.proj-hero-img img,
+.proj-hero-img video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.proj-hero-title {
+  position: absolute;
+  top: 22px; left: 24px;
+  z-index: 3;
+  pointer-events: none;
+  font-family: var(--sans); font-weight: 800;
+  font-size: clamp(calc(26px + var(--sans-adj,0px)), 4.5vw, calc(56px + var(--sans-adj,0px)));
+  line-height: 1; letter-spacing: -0.04em;
+  color: #fff; mix-blend-mode: exclusion;
+  white-space: nowrap;
+  animation: hero-title-in .9s cubic-bezier(.22,1,.36,1) both;
+}
+.dark .proj-hero-title,
+body:is(.tint-pink,.tint-green,.tint-yellow,.tint-blue,.tint-red) .proj-hero-title {
+  mix-blend-mode: normal;
+  color: var(--text);
+}
+@keyframes hero-title-in {
+  from { letter-spacing: .1em; opacity: 0; }
+  to   { letter-spacing: -.04em; opacity: 1; }
+}
+
+
+/* ──── Infoleiste ────────────────────────────────────────────────── */
+.proj-info-bar {
+  position: sticky; top: 0; z-index: 2; flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 155px 100px 1fr 130px 68px;
+  gap: 0 20px;
+  padding: 14px 14px 18px;
+  min-height: 74px;
+  background: transparent;
+  mix-blend-mode: difference;
+  color: #fff;
+  align-items: start;
+}
+.pi-type    { grid-column: 2; grid-row: 1; align-self: start; }
+.pi-desc    { grid-column: 3; grid-row: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; align-self: start; }
+.pi-credits { grid-column: 4; grid-row: 1; align-self: start; }
+.pi-year    { grid-column: 5; grid-row: 1; text-align: right; white-space: nowrap; padding-right: 10px; align-self: start; }
+
+.pi-type,
+.pi-desc,
+.pi-credits,
+.pi-year {
+  font-family: var(--mono); font-size: 10px;
+  font-weight: 400; color: #fff; line-height: 1; letter-spacing: -.015em;
+}
+.pi-credits,
+.pi-year { white-space: nowrap; overflow: hidden; }
+.pi-credits { text-transform: lowercase; }
+
+/* Safari: kein Blend Mode */
+.safari-mode .plist { mix-blend-mode: normal; color: var(--text); }
+.safari-mode .plist-name, .safari-mode .plist-tag,
+.safari-mode .plist-credits, .safari-mode .plist-date,
+.safari-mode .plist-head { color: var(--text); }
+.safari-mode .plist-head { border-bottom-color: var(--bd); }
+.safari-mode .plist-row  { border-top-color: var(--bd); }
+.safari-mode .proj-info-bar { mix-blend-mode: normal; color: var(--text); }
+.safari-mode .pi-type, .safari-mode .pi-desc,
+.safari-mode .pi-credits, .safari-mode .pi-year { color: var(--text); }
+.safari-mode .proj-hero-title { mix-blend-mode: normal; color: var(--text); }
+
+/* Dark mode + Tints: kein difference, Farben der aktuellen Kombi */
+.dark .proj-info-bar,
+body:is(.tint-pink,.tint-green,.tint-yellow,.tint-blue,.tint-red) .proj-info-bar {
+  mix-blend-mode: normal;
+  color: var(--text);
+}
+.dark .pi-type, .dark .pi-desc, .dark .pi-credits, .dark .pi-year,
+body:is(.tint-pink,.tint-green,.tint-yellow,.tint-blue,.tint-red) .pi-type,
+body:is(.tint-pink,.tint-green,.tint-yellow,.tint-blue,.tint-red) .pi-desc,
+body:is(.tint-pink,.tint-green,.tint-yellow,.tint-blue,.tint-red) .pi-credits,
+body:is(.tint-pink,.tint-green,.tint-yellow,.tint-blue,.tint-red) .pi-year {
+  color: var(--text);
+}
+
+/* Scroll-Pfeil */
+.proj-scroll-hint {
+  display: flex; justify-content: center; align-items: center;
+  padding: 16px 0 8px; flex-shrink: 0;
+  cursor: pointer; color: var(--mut);
+  animation: float 2s ease-in-out infinite;
+  transition: opacity .3s;
+}
+.proj-scroll-hint svg { width: 28px; height: 16px; display: block; }
+.proj-scroll-hint:hover { animation: rnb-text 1.2s linear infinite; }
+
+/* Folgebilder */
+.pscreen-inset {
+  margin: 28px 14px; flex-shrink: 0;
+  border-radius: 6px; border: 1px solid var(--bd);
+  overflow: hidden;
+}
+.pscreen-inset img          { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pscreen-inset video        { width: 100%; height: auto; display: block; }
+.pscreen-video              { height: auto !important; }
+
+/* Abschlusstext */
+.proj-end-wrap { display: flex; flex-direction: column; justify-content: flex-end; flex-shrink: 0; }
+.proj-end-text {
+  margin: 0 26px; padding: 18px 0 22px;
+  border-top: 1px solid rgba(70,74,69,.2);
+  font-family: var(--mono); font-size: 10px; font-weight: 400;
+  line-height: 1.4; letter-spacing: -.015em;
+  color: var(--text);
+  columns: 2; column-gap: 40px;
+  text-align: justify; hyphens: auto;
+  user-select: text; cursor: text;
+}
+.proj-end-text p + p { margin-top: 10px; }
+
+
+/* ─── 9a. MAHAGONI POSTER ───────────────────────────────────────── */
+/* Künstlerdokument — bündig mit Infozeile, Poster zuletzt */
+.mhp-grid {
+  display: flex; flex-direction: column;
+  padding: 48px 14px 0;
+}
+.mhp-grid + .kdl2-end-text { border-top: none; }
+/* name | (art-leer) | poster | credits | date — bündig mit Infozeile */
+.mhp-item {
+  display: grid;
+  grid-template-columns: 155px 100px 160px 1fr 68px;
+  gap: 0 20px; align-items: start;
+  padding: 18px 0;
+  border-top: 1px solid rgba(70,74,69,.22);
+}
+.mhp-item:last-child { border-bottom: 1px solid rgba(70,74,69,.22); }
+.mhp-col-name { grid-column: 1; padding-left: 10px; }
+.mhp-poster {
+  grid-column: 3;
+  width: 100%; height: auto; display: block;
+  border-radius: 2px; border: 1px solid var(--bd);
+  object-fit: contain; cursor: pointer;
+}
+.mhp-poster[data-nozoom] {
+  transition: width .42s cubic-bezier(.2,0,.2,1), height .42s cubic-bezier(.2,0,.2,1), box-shadow .42s;
+}
+.mhp-col-with { grid-column: 4; }
+.mhp-col-date { grid-column: 5; text-align: right; padding-right: 10px; }
+.mhp-title {
+  font-family: var(--sans); font-weight: 800;
+  font-size: calc(12px + var(--sans-adj, 0px)); letter-spacing: -.02em; line-height: var(--sans-lh, 1.3);
+  color: var(--text);
+}
+.mhp-col-with, .mhp-col-date {
+  font-family: var(--mono); font-size: 10px;
+  line-height: 1.4; color: var(--text); letter-spacing: -.01em; padding-top: 1px;
+}
+
+
+/* ─── 9a. DEFRAKTO ──────────────────────────────────────────────── */
+.df-hero {
+  display: flex; align-items: center;
+  padding: 14px 20px 14px 459px; /* linke Kante bündig mit pi-desc */
+  overflow: hidden;
+}
+.df-cover-wrap {
+  position: relative; height: 100%; flex-shrink: 0;
+}
+.df-ca {
+  display: block; height: 100%; width: auto;
+  border-radius: 6px; border: 1px solid var(--bd);
+  transition: opacity 1.2s ease; object-fit: contain;
+}
+.df-cb {
+  position: absolute; top: 0; left: 0;
+  height: 100%; width: auto;
+  border-radius: 6px; border: 1px solid var(--bd);
+  object-fit: contain; opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.df-content { padding: 0; }
+
+/* Spalte linksbündig mit pi-desc (309px vom wc-Rand) */
+.df-stack {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 8px; padding: 44px 14px 44px 309px;
+}
+.df-sitem {
+  width: 60%;
+  margin-left: 0;
+  overflow: hidden; border-radius: 6px; border: 1px solid var(--bd);
+  transition: width .45s cubic-bezier(.2,0,.2,1), margin-left .45s cubic-bezier(.2,0,.2,1);
+}
+.df-sitem:hover {
+  width: calc(100% + 285px);
+  margin-left: -285px;
+}
+.df-cover-item { width: 30%; }
+.df-cover-item:hover { width: 30%; }
+.df-intro {
+  width: 100%; margin: 44px 14px 8px;
+  overflow: hidden; border-radius: 6px; border: 1px solid var(--bd);
+  cursor: pointer;
+}
+.df-outro {
+  width: 100%;
+  overflow: hidden; border-radius: 6px; border: 1px solid var(--bd);
+  margin-top: 8px;
+}
+.df-simg {
+  width: 100%; height: auto; display: block;
+  object-fit: contain; cursor: pointer;
+}
+.df-video {
+  margin: 40px 14px 40px 24px; border-radius: 6px;
+  overflow: hidden; border: 1px solid var(--bd);
+  aspect-ratio: 16/9;
+}
+.df-video iframe { width: 100%; height: 100%; border: none; display: block; }
+
+
+/* ─── 9a. JENNY ─────────────────────────────────────────────────── */
+.jenny-hero {
+  display: flex; align-items: stretch;
+  padding: 14px 20px 14px 459px; overflow: hidden;
+}
+.jenny-video {
+  height: 100%; width: auto; display: block;
+  border-radius: 6px; border: 1px solid var(--bd);
+  flex-shrink: 0; object-fit: contain;
+}
+
+/* Horizontal-Scroll-Sektion */
+.jenny-hscroll { position: relative; }
+.jenny-hs-sticky { position: sticky; top: 0; overflow: hidden; }
+.jenny-hs-inner {
+  display: flex; align-items: flex-end;
+  will-change: transform;
+  padding: 0 28px 28px; gap: 40px;
+}
+.jenny-img {
+  height: calc(100% - 28px); width: auto; display: block; flex-shrink: 0;
+  border-radius: 6px; border: 1px solid var(--bd);
+  object-fit: contain;
+}
+/* Gap-Spacer: Breite = Viewport-Breite, gesetzt per JS */
+.jenny-gap { flex-shrink: 0; }
+
+/* Zweispaltiger Text im Horizontal-Scroll */
+.jenny-txt-h {
+  flex-shrink: 0;
+  display: grid; grid-template-columns: 275px 1fr;
+  column-gap: 20px; align-self: flex-end;
+  font-family: var(--mono); font-size: 10px;
+  line-height: 1.4; letter-spacing: -.015em;
+  color: var(--text); padding: 28px 24px 20px 14px;
+  position: relative;
+  text-align: justify; hyphens: auto;
+  user-select: text; cursor: text;
+}
+.jenny-txt-h::before {
+  content: '';
+  position: absolute; top: 0;
+  left: 14px; right: 24px;
+  height: 1px; background: rgba(70,74,69,.2);
+}
+
+
+/* ─── 9a. WE=(!) ────────────────────────────────────────────────── */
+.weq-scene {
+  display: flex; gap: 12px; align-items: center;
+  padding: 40px 28px; overflow: hidden;
+}
+.weq-vid {
+  flex: 1; aspect-ratio: 4/3; position: relative;
+  overflow: hidden; border-radius: 6px; border: 1px solid var(--bd);
+  cursor: pointer; background: #000;
+  transition: flex .38s cubic-bezier(.4,0,.2,1);
+}
+/* Aktives Video wächst via flex — Nachbarn behalten 4:3, Abstände unverändert */
+.weq-vid.active { flex: 2.5; }
+.weq-vid video  { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+
+/* ─── 9b. KD-LOUNGE ARCHIVE ─────────────────────────────────────── */
+.kdl2 { padding-bottom: 0; }
+
+/* ── Hero Slideshow: Pan via object-position ── */
+.kdl3-hero-img {
+  object-fit: cover;
+  object-position: center 80%;
+  transform: none !important; /* override proj-hero-img scale */
+}
+
+/* ── Texte ── */
+.kdl2-txt, .kdl-txt {
+  padding: 44px 28px 40px;
+  font-family: var(--mono); font-size: 10px;
+  line-height: 1.4; letter-spacing: -.015em;
+  color: var(--text);
+  text-align: justify; hyphens: auto;
+}
+.kdl-txt-lg {
+  font-size: calc(22px + var(--sans-adj, 0px)); font-weight: 800; line-height: var(--sans-lh, 1.15);
+  padding: 56px 28px 52px 28px;
+  font-family: var(--sans);
+}
+
+/* ── Gemeinsame Reihen-Galerie (Reels + Poster) ── */
+.kdl-row {
+  display: flex; align-items: center;
+  justify-content: space-evenly;
+  overflow: hidden; padding: 0 0 40px;
+}
+
+/* Reels: 9:16 — Breite bestimmt Höhe via aspect-ratio */
+.kdl-reel {
+  flex: 0 0 auto;
+  width: var(--kdl-reel-w, 120px); aspect-ratio: 9/16;
+  position: relative; border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--bd); background: var(--win); cursor: pointer;
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+.kdl-reel.active { width: var(--kdl-reel-aw, 270px); }
+/* kein shrink auf anderen Items */
+.kdl-reel video  { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Poster: 2:3 — Breite bestimmt Höhe via aspect-ratio */
+.kdl-tile {
+  flex: 0 0 auto;
+  width: var(--kdl-tile-w, 110px); aspect-ratio: 2/3;
+  position: relative; border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--bd); background: var(--win); cursor: pointer;
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+.kdl-tile.active { width: var(--kdl-tile-aw, 250px); }
+
+.kdl-poster, .kdl-slide {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; display: block; transition: opacity .25s;
+}
+.kdl-poster { object-fit: cover; }
+.kdl-slide  { object-fit: cover; opacity: 0; }
+
+/* ── Abschlusstext — zwei Spalten bündig mit Infozeile ── */
+.kdl2-end-text {
+  margin: 0 14px; padding: 28px 0 40px;
+  border-top: 1px solid rgba(70,74,69,.2);
+  font-family: var(--mono); font-size: 10px;
+  line-height: 1.4; letter-spacing: -.015em;
+  color: var(--text);
+  display: grid;
+  grid-template-columns: 275px 1fr; /* linke Spalte = titel+art (155+20+100), rechte = desc..datum */
+  column-gap: 20px;
+  text-align: justify; hyphens: auto;
+  user-select: text; cursor: text;
+}
+.kdl2-end-text p + p { margin-top: 0; }
+
+/* ── DIN 2036 Overrides ── */
+.font-din .menu-nav a, .font-din .tb-title,
+.font-din .plist-name, .font-din .mhp-title,
+.font-din .kdl-txt-lg, .font-din .proj-hero-title,
+.font-din #font-btn {
+  letter-spacing: 0.03em;
+  font-weight: 400;
+  font-feature-settings: 'calt' 0, 'liga' 0, 'dlig' 0;
+}
+
+/* ── Pille Palle ── */
+.pp-video {
+  margin: 0 14px 40px;
+  border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--bd);
+  aspect-ratio: 16/9;
+}
+.pp-video video { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+
+/* ─── 10. BLOG ──────────────────────────────────────────────────── */
+.blog-posts { padding: 24px 28px; overflow-y: auto; height: 100%; }
+.blog-posts::-webkit-scrollbar { width: 3px; }
+
+.blog-post { border-bottom: 1px solid var(--bd); padding-bottom: 20px; margin-bottom: 20px; }
+.blog-post:last-child { border-bottom: none; }
+.blog-post.hidden { display: none; }
+
+.bp-head  { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; }
+.bp-title { font-size: 12px; font-weight: 500; text-decoration: underline; cursor: pointer; }
+.bp-date  { font-size: 11px; color: var(--mut); }
+.bp-body  { font-size: 11.5px; line-height: 1.9; opacity: .8; white-space: pre-line; }
+
+/* Tag-Pillen */
+.bp-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+.bp-tag  {
+  font-size: 10px; color: var(--text);
+  border: 1px solid var(--bd); border-radius: 2px;
+  padding: 2px 6px; cursor: pointer; background: transparent;
+  transition: background .15s, color .15s, border-color .15s;
+}
+/* --tc kommt aus dem HTML-Attribut style="--tc:#ff4444"           */
+.bp-tag.active             { color: #fff; border-color: var(--tc); background: var(--tc); }
+.bp-tag:not(.active):hover { animation: rnb-tag 1.4s linear infinite; }
+
+/* Tag-Filter in der Seitenleiste (--c kommt aus HTML)             */
+.si.tag-filter        { color: var(--text); transition: color .12s; }
+.si.tag-filter:hover  { color: var(--c); background: rgba(128,128,128,.08); }
+.si.tag-filter.active { color: var(--c); font-weight: 600; }
+
+
+/* ─── 11. ABOUT ─────────────────────────────────────────────────── */
+.about-wrap { padding: 40px; overflow-y: auto; height: 100%; }
+.about-wrap h1 {
+  font-family: var(--sans);
+  font-size: clamp(26px, 4vw, 50px);
+  font-variation-settings: 'wght' 800, 'opsz' 32;
+  letter-spacing: -.04em; line-height: .95; margin-bottom: 20px;
+}
+.about-wrap p { font-size: 12px; line-height: 1.9; opacity: .8; max-width: 380px; margin-bottom: 11px; }
+
+
+/* ─── 12. KONTAKT ───────────────────────────────────────────────── */
+.cinfo   { padding: 24px 26px; font-size: 12px; line-height: 2.1; user-select: text; cursor: text; }
+.cinfo a { color: var(--text); text-decoration: underline; }
+
+.cform    { padding: 22px 26px; user-select: text; }
+.cform h3 { font-size: 12px; font-weight: 500; text-decoration: underline; margin-bottom: 16px; }
+
+.frow       { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
+.frow.top   { align-items: flex-start; }
+.frow.top label { padding-top: 6px; }
+.frow label { width: 44px; flex-shrink: 0; font-size: 11px; color: var(--mut); }
+.frow input,
+.frow textarea {
+  flex: 1; border: 1px solid var(--bd);
+  background: rgba(128,128,128,.12); border-radius: 2px;
+  padding: 5px 8px; font-family: var(--mono); font-size: 11px;
+  color: var(--text); outline: none; cursor: text; user-select: text;
+}
+.frow input:focus,
+.frow textarea:focus { background: rgba(255,255,255,.15); }
+.frow textarea { resize: vertical; min-height: 90px; }
+
+.submit-btn {
+  font-family: var(--mono); font-size: 11px;
+  border: 1px solid var(--bd); background: transparent;
+  color: var(--text); padding: 5px 14px; border-radius: 2px;
+  cursor: pointer; letter-spacing: .02em;
+  transition: background .12s, color .12s;
+}
+.submit-btn:hover    { background: var(--bd); color: var(--bg); }
+.submit-btn:disabled { opacity: .5; cursor: default; }
+
+
+/* ─── 13. SHOWREEL ──────────────────────────────────────────────── */
+#showreel {
+  position: absolute; inset: 0;
+  z-index: 0; /* innerhalb #desktop — hinter Stickern, Ordner etc. */
+  display: none; pointer-events: none;
+}
+#showreel.on     { display: block; pointer-events: all; }
+#showreel iframe { width: 100%; height: 100%; border: none; }
+
+
+/* ─── 14. RESPONSIVE (unter 680px) ─────────────────────────────── */
+@media (max-width: 680px) {
+  .menu-nav a       { padding: 0 7px; }
+  #clock, .mb-icons { display: none; }
+
+  /* Fenster füllt gesamten Screen */
+  .window {
+    position: fixed !important;
+    top: var(--dsk-top) !important; left: 0 !important;
+    right: 0 !important; bottom: 0 !important;
+    width: 100% !important;
+    height: calc(100% - var(--dsk-top)) !important;
+    border-radius: 0;
+  }
+  .tl-y, .tl-g   { display: none; }
+  .wsb            { width: 130px; }
+
+  /* Infoleiste: vereinfacht auf 2 Spalten */
+  .proj-info-bar {
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    padding: 8px 12px;
+  }
+  .pi-name    { grid-column: 1; }
+  .pi-credits { grid-column: 1; }
+  .pi-type    { grid-column: 1; }
+  .pi-desc    { grid-column: 1 / -1; }
+  .pi-year    { grid-column: 2; grid-row: 1; }
+
+  /* Projektliste: ohne Tag-Spalte */
+  .plist-head,
+  .plist-row  { grid-template-columns: 28px 1fr 60px; }
+  .plist-tag  { display: none; }
+}
+
+
+/* ─── INTRO ──────────────────────────────────────────────────────── */
+#intro {
+  position: fixed; inset: 0; z-index: 10000;
+  background: var(--bg); border-radius: 0; border: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 8px 18px 28px;
+  transition: transform .9s cubic-bezier(.76,0,.24,1);
+}
+.intro-grid {
+  display: grid; grid-template-columns: 2fr 0.2fr 1fr 1fr 1fr; gap: 0 20px;
+  font-family: var(--sans); font-size: 28px; font-weight: 800;
+  line-height: 1.05; letter-spacing: -.025em; color: var(--text);
+}
+.intro-sgl { cursor: default; font-size: 160px; line-height: 0.88; }
+.intro-col { opacity: 0; }
+.intro-col.typing { opacity: 1; }
+.sgl-letter  { display: inline; cursor: default; transition: color .2s; }
+.hover-word {
+  display: inline-block;
+  vertical-align: top;
+  font-size: 28px;
+  line-height: calc(28px * 1.05);
+  height: calc(28px * 1.05);
+  overflow: hidden;
+  transition: color .2s;
+}
+#intro-cta {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  opacity: 0; transition: opacity .6s; cursor: pointer;
+}
+#intro-btn {
+  width: 54px; height: 54px; color: var(--bd);
+  animation: float 2.4s ease-in-out infinite;
+}
+#intro-btn svg { width: 100%; height: 100%; display: block; }
+#intro-handle {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--mut); letter-spacing: .04em;
+}
+
+/* sgl* Fenster */
+.sgl-win-wrap {
+  padding: 28px 24px;
+  font-family: var(--sans); font-size: 28px; font-weight: 800;
+  line-height: 1.2; letter-spacing: -.02em; color: var(--text);
+}
+#sgl-blank {
+  display: inline-block; min-width: 2em;
+  cursor: default; transition: opacity .18s;
+  font-family: 'Inter', sans-serif; font-weight: 400; font-style: italic;
+}
+#sgl-blank.word-active { animation: rnb-text 2s linear infinite; }
+
+/* ─── SITE RING ──────────────────────────────────────────────────── */
+#site-ring { display: none; }

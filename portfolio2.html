@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>joshua siegl</title><!-- → Seitentitel im Browser-Tab -->
+
+  <!-- Schriften von Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Instrument+Serif&family=Henny+Penny&family=Uncial+Antiqua&family=Jersey+25&family=Imbue:opsz,wght@6..72,100..900&family=Bilbo+Swash+Caps&family=Bitcount+Prop+Single:wght@400&family=Flavors&family=Snowburst+One&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="portfolio2.css?v=56">
+</head>
+<body>
+
+  <!-- ── INTRO ────────────────────────────────────────────────────── -->
+  <div id="intro">
+    <div class="intro-grid">
+      <div class="intro-col intro-sgl" data-text="sgl*"></div>
+      <div class="intro-col" data-text=""></div>
+      <div class="intro-col" data-text="welcome,|my name is|joshua"></div>
+      <div class="intro-col" data-text="and i'm into|graphics,|typography,|animation,|3d and|apparently|this website!"></div>
+      <div class="intro-col" data-text="also i'm|drivin by|exciting ideas,|mischief,|critical thinking,|collective strength|and käsespätzle."></div>
+    </div>
+    <div id="intro-cta">
+      <div id="intro-btn">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="25" stroke="currentColor" stroke-width="1"/>
+          <polyline points="17,22 26,31 35,22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div id="intro-handle">josh__sgl</div>
+    </div>
+  </div>
+
+  <!-- Site-Ring: visueller Rahmen mit border-radius -->
+  <div id="site-ring"></div>
+
+  <!-- ── MENÜLEISTE ─────────────────────────────────────────────── -->
+  <div id="menubar">
+    <div class="mb-left">
+      <!-- Logo-Badge: Klick = alle Fenster schließen -->
+      <div class="menu-badge" id="menu-badge" onclick="openWin('sgl-win')">
+        <span>sgl</span><!-- → Kürzel anpassen -->
+      </div>
+      <!-- Navigation -->
+      <nav class="menu-nav">
+        <a id="nav-about" onclick="navClick(this,'about')">about</a>
+        <a id="nav-work"    onclick="navClick(this,'work')">work</a>
+        <a id="nav-blog"    onclick="navClick(this,'blog')">blog</a>
+        <a id="nav-contact" onclick="navClick(this,'contact')">contact</a>
+      </nav>
+    </div>
+    <div class="mb-right">
+      <div class="mb-icons">
+        <!-- Font-Wechsel — zuerst -->
+        <div id="font-btn">Aa</div>
+        <!-- Pinsel / Paint Mode -->
+        <div class="mbi" id="paint-btn" title="paint">
+          <svg viewBox="0 0 16 16" fill="none">
+            <path d="M10.5 2L13.5 5L6 12.5L3 13L2.5 10L10.5 2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M2.5 13.5C2.5 12.5 3.5 12 4 12.5C4.5 13 4 14 3 14C2.5 14 2.5 13.5 2.5 13.5Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <!-- Dark / Light Mode -->
+        <div class="mbi" id="dm-btn" title="dark/light mode">
+          <svg id="dm-sun" viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="3.2" fill="currentColor"/>
+            <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <line x1="8" y1="1"    x2="8"    y2="2.8"/>
+              <line x1="8" y1="13.2" x2="8"    y2="15"/>
+              <line x1="1" y1="8"    x2="2.8"  y2="8"/>
+              <line x1="13.2" y1="8" x2="15"   y2="8"/>
+              <line x1="2.9"  y1="2.9"  x2="4.2"  y2="4.2"/>
+              <line x1="11.8" y1="11.8" x2="13.1" y2="13.1"/>
+              <line x1="13.1" y1="2.9"  x2="11.8" y2="4.2"/>
+              <line x1="4.2"  y1="11.8" x2="2.9"  y2="13.1"/>
+            </g>
+          </svg>
+          <svg id="dm-moon" viewBox="0 0 16 16" style="display:none">
+            <path d="M13 10.5A5.5 5.5 0 015.5 3a5.5 5.5 0 000 10A5.5 5.5 0 0013 10.5z" fill="currentColor"/>
+          </svg>
+        </div>
+        <!-- Bluetooth (dekorativ) -->
+        <div class="mbi" title="bluetooth">
+          <svg viewBox="0 0 16 16">
+            <path d="M8 1l3.5 3.5L8 8l3.5 3.5L8 15V9l-2.5 2.5-1-1L7 8 4.5 5.5l1-1L8 7V1z"/>
+          </svg>
+        </div>
+        <!-- Batterie (dekorativ) -->
+        <div class="mbi" title="battery">
+          <svg viewBox="0 0 18 10" fill="none">
+            <rect x=".5" y="1.5" width="14" height="7" rx="1.5" stroke="currentColor"/>
+            <rect x="15" y="3.5" width="2.5" height="3" rx="1" fill="currentColor"/>
+            <rect x="1.5" y="2.5" width="9" height="5" rx=".5" fill="currentColor"/>
+          </svg>
+        </div>
+        <!-- Sound Toggle -->
+        <div class="mbi" id="sound-btn" title="sound">
+          <svg id="snd-on" viewBox="0 0 16 16">
+            <path d="M2 6v4h3l4 3V3L5 6H2z" fill="currentColor"/>
+            <path d="M11 5.5a3.5 3.5 0 010 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+            <path d="M13.5 3.5a6.5 6.5 0 010 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+          </svg>
+          <svg id="snd-off" viewBox="0 0 16 16" style="display:none">
+            <path d="M2 6v4h3l4 3V3L5 6H2z" fill="currentColor"/>
+            <line x1="11" y1="6" x2="15" y2="10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="15" y1="6" x2="11" y2="10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <!-- Farb-Tint -->
+        <div class="mbi" id="tint-btn" title="color tint">
+          <svg viewBox="0 0 16 16" fill="none">
+            <rect x="1" y="2" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M5 13 L11 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M8 11 L8 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div id="clock"></div>
+    </div>
+  </div>
+
+
+  <!-- ── DESKTOP ────────────────────────────────────────────────── -->
+  <div id="desktop">
+    <!-- Paint Canvas — liegt über dem Desktop-Hintergrund -->
+    <canvas id="paint-canvas"></canvas>
+    <!-- Showreel als Desktop-Hintergrund — liegt hinter allem im Desktop -->
+    <div id="showreel">
+      <iframe id="sr-iframe" src="" allowfullscreen allow="autoplay"></iframe>
+    </div>
+    <!-- Sticker-Ordner: Ziehen = verschieben, Klick = Sticker hinzufügen -->
+    <div id="sticker-folder" draggable="false">
+      <svg class="mac-icon" viewBox="0 0 60 48" xmlns="http://www.w3.org/2000/svg" draggable="false">
+        <path d="M0 46 Q0 48 2 48 L58 48 Q60 48 60 46 L60 16 Q60 14 58 14 L28 14 L26 9 Q24 6 20 6 L4 6 Q0 6 0 10 L0 46 Z"
+          />
+      </svg>
+      <div class="folder-label">don't push this</div>
+    </div>
+
+    <!-- Ordner-Icon: Ziehen = verschieben, Klick = Showreel -->
+    <div id="desktop-folder" draggable="false">
+      <svg class="mac-icon" viewBox="0 0 60 48" xmlns="http://www.w3.org/2000/svg" draggable="false">
+        <path d="M0 46 Q0 48 2 48 L58 48 Q60 48 60 46 L60 16 Q60 14 58 14 L28 14 L26 9 Q24 6 20 6 L4 6 Q0 6 0 10 L0 46 Z"
+          />
+      </svg>
+      <div class="folder-label">josh_siegl<br>showreel 2026</div>
+    </div>
+  </div>
+
+  <!-- Papierkorb unten rechts -->
+  <div id="desktop-trash">
+    <svg class="mac-icon" viewBox="0 0 48 54" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 2 Q19 0 21 0 L27 0 Q29 0 29 2 L29 6 L42 6 Q46 6 46 10 L46 13 Q46 15 44 15 L43 15 L41 51 Q41 54 38 54 L10 54 Q7 54 7 51 L5 15 L4 15 Q2 15 2 13 L2 10 Q2 6 6 6 L19 6 Z"/>
+    </svg>
+    <div class="folder-label">papierkorb</div>
+  </div>
+
+  <!-- Studio-Text unten links -->
+  <div id="studio-txt">
+    studio für gestaltung und <span id="studio-blank">(hover here)</span>
+  </div>
+
+  <!-- Container für alle Fenster (wird per JS befüllt) -->
+  <div id="wlayer"></div>
+
+  <!-- Skripte -->
+  <script src="portfolio2.js?v=74"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Alles ignorieren außer Code-Dateien
+*
+
+# Code-Dateien einschließen
+!.gitignore
+!README.md
+!portfolio2.html
+!portfolio2.css
+!portfolio2.js
+!server.py
+!fonts/
+!fonts/**
+!soundeffekt/
+!soundeffekt/**
